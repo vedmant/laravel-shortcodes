@@ -36,8 +36,8 @@ class ValidationShortcode extends Shortcode
     {
         $this->validate([
             'required' => 'required',
-            'string'   => 'required|string',
-            'numeric'  => 'required|numeric',
+            'string' => 'required|string',
+            'numeric' => 'required|numeric',
         ]);
 
         return 'Success';

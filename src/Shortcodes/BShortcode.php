@@ -14,9 +14,9 @@ class BShortcode extends Shortcode
      */
     public $attributes = [
         'test' => [
-            'default'     => 'Name',
+            'default' => 'Name',
             'description' => 'Artist username',
-            'sample'      => 'Sample',
+            'sample' => 'Sample',
         ],
     ];
 
@@ -29,7 +29,7 @@ class BShortcode extends Shortcode
     public function render($content)
     {
         return $this->view('shortcodes::b', [
-            'atts'    => $this->atts(),
+            'atts' => $this->atts(),
             'content' => $content,
         ]);
     }

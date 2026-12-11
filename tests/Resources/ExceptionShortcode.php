@@ -16,9 +16,9 @@ class ExceptionShortcode extends Shortcode
      */
     public $attributes = [
         'class' => [
-            'default'     => '',
+            'default' => '',
             'description' => 'Class name',
-            'sample'      => 'some-class',
+            'sample' => 'some-class',
         ],
     ];
 

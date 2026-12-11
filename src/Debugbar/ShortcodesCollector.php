@@ -67,7 +67,7 @@ class ShortcodesCollector extends DataCollector implements Renderable
         });
 
         return [
-            'count'      => count($this->shortcodes),
+            'count' => count($this->shortcodes),
             'shortcodes' => $shortcodesData->prepend(
                 $this->getDataFormatter()->formatDuration($shortcodes->sum('time')),
                 'Total time'
@@ -102,14 +102,14 @@ class ShortcodesCollector extends DataCollector implements Renderable
     public function getWidgets()
     {
         return [
-            'shortcodes'       => [
-                'icon'    => 'tags',
-                'widget'  => 'PhpDebugBar.Widgets.HtmlVariableListWidget',
-                'map'     => 'shortcodes.shortcodes',
+            'shortcodes' => [
+                'icon' => 'tags',
+                'widget' => 'PhpDebugBar.Widgets.HtmlVariableListWidget',
+                'map' => 'shortcodes.shortcodes',
                 'default' => '[]',
             ],
             'shortcodes:badge' => [
-                'map'     => 'shortcodes.count',
+                'map' => 'shortcodes.count',
                 'default' => 'null',
             ],
         ];

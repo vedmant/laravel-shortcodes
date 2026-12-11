@@ -196,10 +196,10 @@ class Manager
             $shortcode = new $class($this->app, $this, [], $name);
 
             return [$name => [
-                'class'       => $class,
-                'name'        => $name,
+                'class' => $class,
+                'name' => $name,
                 'description' => $shortcode->description,
-                'attributes'  => $shortcode->attributes(),
+                'attributes' => $shortcode->attributes(),
             ]];
         });
     }

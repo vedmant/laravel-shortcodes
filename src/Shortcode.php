@@ -153,7 +153,7 @@ abstract class Shortcode implements ShortcodeContract
     /**
      * Cast attributes.
      *
-     * @param $atts
+     * @param  $atts
      * @return array
      */
     protected function castAttributes($atts)
@@ -203,7 +203,7 @@ abstract class Shortcode implements ShortcodeContract
     /**
      * Parse comma separated values.
      *
-     * @param $string
+     * @param  $string
      * @return array
      */
     protected function parseCommaSeparated($string)

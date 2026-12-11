@@ -57,7 +57,7 @@ class ManagerTest extends TestCase
     {
         $this->manager->add([
             'hr' => HrShortcode::class,
-            'b'  => BShortcode::class,
+            'b' => BShortcode::class,
         ]);
         $rendered = $this->manager->render('[b class="test"]Content[/b][hr class="bold"]');
 
@@ -68,7 +68,7 @@ class ManagerTest extends TestCase
     {
         $this->manager->add([
             'hr' => HrShortcode::class,
-            'b'  => BShortcode::class,
+            'b' => BShortcode::class,
         ]);
 
         // Should skip closures
@@ -80,26 +80,26 @@ class ManagerTest extends TestCase
 
         $this->assertEquals([
             'hr' => [
-                'class'       => 'Vedmant\\LaravelShortcodes\\Tests\\Resources\\HrShortcode',
-                'name'        => 'hr',
+                'class' => 'Vedmant\\LaravelShortcodes\\Tests\\Resources\\HrShortcode',
+                'name' => 'hr',
                 'description' => 'Render [br] shortcode for horizontal line',
-                'attributes'  => [
+                'attributes' => [
                     'class' => [
-                        'default'     => '',
+                        'default' => '',
                         'description' => 'Class name',
-                        'sample'      => 'some-class',
+                        'sample' => 'some-class',
                     ],
                 ],
             ],
-            'b'  => [
-                'class'       => 'Vedmant\\LaravelShortcodes\\Tests\\Resources\\BShortcode',
-                'name'        => 'b',
+            'b' => [
+                'class' => 'Vedmant\\LaravelShortcodes\\Tests\\Resources\\BShortcode',
+                'name' => 'b',
                 'description' => 'Render [b] shortcode for bold text',
-                'attributes'  => [
+                'attributes' => [
                     'class' => [
-                        'default'     => '',
+                        'default' => '',
                         'description' => 'Class name',
-                        'sample'      => 'some-class',
+                        'sample' => 'some-class',
                     ],
                 ],
             ],
