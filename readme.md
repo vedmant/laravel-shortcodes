@@ -34,6 +34,8 @@ Via Composer
 $ composer require vedmant/laravel-shortcodes
 ```
 
+Requires PHP 8.2+ and Laravel 10, 11, 12 or 13. For older PHP and Laravel versions use the `1.x` releases.
+
 ## Configuraton 
 
 Publish configuration.
@@ -219,6 +221,15 @@ It returns Collection object with generated data that can be used to generate an
 This packages supports [Laravel Debugbar](https://github.com/barryvdh/laravel-debugbar) 
 and adds a tab with detailed info about rendered shortcodes. 
 Integration can be disabled in the config file with option: `'debugbar' => false,`.
+
+
+### Laravel Octane
+
+This package supports [Laravel Octane](https://laravel.com/docs/octane) out of the box, no configuration is needed.
+Before each request, task, or tick the shortcodes manager is given the new application sandbox,
+the list of rendered shortcodes is cleared, and shared variables are restored to the values shared during
+application boot, so values shared during a request don't leak into the next one.
+Registered shortcodes are kept between requests.
 
 
 ## Testing

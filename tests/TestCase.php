@@ -12,13 +12,11 @@ class TestCase extends TestBenchTestCase
      */
     protected $manager;
 
-    public function __construct($name = null, array $data = [], $dataName = '')
+    protected function setUp(): void
     {
-        parent::__construct($name, $data, $dataName);
+        parent::setUp();
 
-        $this->afterApplicationCreated(function () {
-            $this->manager = app()->make('shortcodes');
-        });
+        $this->manager = $this->app->make('shortcodes');
     }
 
     protected function getPackageProviders($app)

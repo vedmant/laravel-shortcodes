@@ -1,46 +1,44 @@
 name: Tests
-on: [push]
+on: [push, pull_request]
 jobs:
   run-tests:
     runs-on: ubuntu-latest
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        php: [ 7.4, 8.0, 8.1 ]
-        laravel: [ 6.*, 8.*, 9.* ]
-        exclude:
-          - php: 8.0
-            laravel: 6.*
-          - php: 8.1
-            laravel: 6.*
-          - php: 7.4
-            laravel: 9.*
         include:
-          - aravel: 6.*
-            testbench: 4.*
-            phpunit: 8.*
-          - laravel: 8.*
-            testbench: 6.*
-            phpunit: 9.*
-          - laravel: 9.*
-            testbench: 7.*
-            phpunit: 9.*
+          - { php: '8.2', laravel: 10.*, testbench: 8.*, phpunit: 10.* }
+          - { php: '8.2', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
+          - { php: '8.2', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
+          - { php: '8.3', laravel: 10.*, testbench: 8.*, phpunit: 10.* }
+          - { php: '8.3', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
+          - { php: '8.3', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
+          - { php: '8.3', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
+          - { php: '8.4', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
+          - { php: '8.4', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
+          - { php: '8.4', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
+          - { php: '8.5', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
+          - { php: '8.5', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
       - name: Install dependencies
         run: |
           composer require "illuminate/support:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "phpunit/phpunit:${{ matrix.phpunit }}" --no-interaction --no-update
-          composer update --prefer-stable --prefer-dist --no-interaction --no-suggest
-      - name: Cache dependencies
-        uses: actions/cache@v1
-        with:
-          path: ~/.composer/cache/files
-          key: dependencies-${{ matrix.dependency-version }}-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
+          composer update --prefer-stable --prefer-dist --no-interaction
+      - name: Install Octane
+        if: matrix.octane
+        run: composer require laravel/octane --dev --no-interaction
       - name: Execute tests
         run: vendor/bin/phpunit

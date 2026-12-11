@@ -10,18 +10,17 @@
         }
     ],
     "homepage": "https://github.com/vedmant/laravel-shortcodes",
-    "keywords": ["Laravel", "Shortcodes"],
+    "keywords": ["Laravel", "Shortcodes", "Octane"],
     "require": {
-        "php": ">=7.0.0",
-        "illuminate/contracts": ">=5.5.0",
-        "illuminate/view": ">=5.5.0",
-        "illuminate/support": ">=5.5.0"
+        "php": "^8.2",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/view": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "9.*",
-        "mockery/mockery": "^1.2",
-        "orchestra/testbench": "^4",
-        "sempro/phpunit-pretty-print": "^1.0"
+        "phpunit/phpunit": "^10.0|^11.0|^12.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0"
     },
     "autoload": {
         "files": [
@@ -42,7 +41,7 @@
                 "Vedmant\\LaravelShortcodes\\LaravelShortcodesServiceProvider"
             ],
             "aliases": {
-                "FeedReader": "Vedmant\\LaravelShortcodes\\Facades\\FeedReader"
+                "Shortcodes": "Vedmant\\LaravelShortcodes\\Facades\\Shortcodes"
             }
         }
     }

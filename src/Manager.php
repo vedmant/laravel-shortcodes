@@ -33,6 +33,11 @@ class Manager
     protected $renderer;
 
     /**
+     * @var array|null Shared attributes before the first request, restored between Octane requests
+     */
+    protected $bootShared;
+
+    /**
      * Shortcodes manager constructor.
      *
      * @param  Application  $app
@@ -43,6 +48,38 @@ class Manager
         $this->app = $app;
         $this->config = $config;
         $this->renderer = new Renderer($app, $this);
+    }
+
+    /**
+     * Set the application instance.
+     *
+     * @param  Application  $app
+     * @return Manager
+     */
+    public function setApplication(Application $app)
+    {
+        $this->app = $app;
+        $this->renderer->app = $app;
+
+        return $this;
+    }
+
+    /**
+     * Reset state collected during a request, keeping shortcodes and values shared during boot.
+     *
+     * @return Manager
+     */
+    public function flushRequestState()
+    {
+        if ($this->bootShared === null) {
+            $this->bootShared = $this->shared;
+        } else {
+            $this->shared = $this->bootShared;
+        }
+
+        $this->renderer->rendered = [];
+
+        return $this;
     }
 
     /**

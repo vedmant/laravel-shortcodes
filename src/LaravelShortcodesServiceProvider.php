@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Vedmant\LaravelShortcodes\Commands\MakeShortcodeCommand;
 use Vedmant\LaravelShortcodes\Debugbar\ShortcodesCollector;
+use Vedmant\LaravelShortcodes\Octane\PrepareShortcodesForNextOperation;
 use Vedmant\LaravelShortcodes\View\Factory;
 
 class LaravelShortcodesServiceProvider extends ServiceProvider
@@ -39,6 +40,22 @@ class LaravelShortcodesServiceProvider extends ServiceProvider
         Blade::directive('endshortcodes', function () {
             return "<?php echo app('shortcodes')->render(ob_get_clean()); ?>";
         });
+
+        $this->bootForOctane();
+    }
+
+    /**
+     * Reset shortcodes state between Laravel Octane requests.
+     *
+     * @return void
+     */
+    protected function bootForOctane()
+    {
+        foreach (PrepareShortcodesForNextOperation::$events as $event) {
+            if (class_exists($event)) {
+                $this->app['events']->listen($event, PrepareShortcodesForNextOperation::class);
+            }
+        }
     }
 
     /**
