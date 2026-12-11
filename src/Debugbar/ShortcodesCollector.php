@@ -30,6 +30,16 @@ class ShortcodesCollector extends DataCollector implements Renderable
     }
 
     /**
+     * Reset collected shortcodes between Octane requests.
+     *
+     * @return void
+     */
+    public function reset(): void
+    {
+        $this->shortcodes = [];
+    }
+
+    /**
      * Returns the list of shortcodes being profiled.
      *
      * @return array
@@ -52,7 +62,7 @@ class ShortcodesCollector extends DataCollector implements Renderable
             $time = $this->getDataFormatter()->formatDuration($data['time']);
 
             return [
-                "[{$data['tag']}] - {$time}" => $this->getVarDumper()->renderVar($data['shortcode']->atts()),
+                "[{$data['tag']}] - {$time}" => $this->formatShortcode($data['shortcode']),
             ];
         });
 
@@ -63,6 +73,19 @@ class ShortcodesCollector extends DataCollector implements Renderable
                 'Total time'
             ),
         ];
+    }
+
+    /**
+     * @param  mixed  $shortcode
+     * @return string
+     */
+    protected function formatShortcode($shortcode)
+    {
+        if (is_object($shortcode) && method_exists($shortcode, 'atts')) {
+            return $this->getVarDumper()->renderVar($shortcode->atts());
+        }
+
+        return $this->getVarDumper()->renderVar($shortcode);
     }
 
     /**

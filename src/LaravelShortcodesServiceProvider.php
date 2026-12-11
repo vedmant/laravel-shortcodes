@@ -4,6 +4,7 @@ namespace Vedmant\LaravelShortcodes;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\Component;
 use Vedmant\LaravelShortcodes\Commands\MakeShortcodeCommand;
 use Vedmant\LaravelShortcodes\Debugbar\ShortcodesCollector;
 use Vedmant\LaravelShortcodes\Octane\PrepareShortcodesForNextOperation;
@@ -100,6 +101,8 @@ class LaravelShortcodesServiceProvider extends ServiceProvider
      */
     public function registerView()
     {
+        $this->app->forgetInstance('view');
+
         $this->app->singleton('view', function ($app) {
             // Next we need to grab the engine resolver instance that will be used by the
             // environment. The resolver will be used by an environment to get each of
@@ -116,6 +119,10 @@ class LaravelShortcodesServiceProvider extends ServiceProvider
             $factory->setContainer($app);
 
             $factory->share('app', $app);
+
+            $app->terminating(static function () {
+                Component::forgetFactory();
+            });
 
             return $factory;
         });

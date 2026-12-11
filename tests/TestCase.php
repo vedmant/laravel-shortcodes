@@ -19,12 +19,12 @@ class TestCase extends TestBenchTestCase
         $this->manager = $this->app->make('shortcodes');
     }
 
-    protected function getPackageProviders($app)
+    protected function getPackageProviders($app): array
     {
         return [\Vedmant\LaravelShortcodes\LaravelShortcodesServiceProvider::class];
     }
 
-    protected function getPackageAliases($app)
+    protected function getPackageAliases($app): array
     {
         return [
             'Shortcodes' => \Vedmant\LaravelShortcodes\Facades\Shortcodes::class,

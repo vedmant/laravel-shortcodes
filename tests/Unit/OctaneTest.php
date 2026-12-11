@@ -5,7 +5,7 @@ namespace Vedmant\LaravelShortcodes\Tests\Unit;
 use Illuminate\Container\Container;
 use Illuminate\Http\Request;
 use Vedmant\LaravelShortcodes\Octane\PrepareShortcodesForNextOperation;
-use Vedmant\LaravelShortcodes\Shortcode;
+use Vedmant\LaravelShortcodes\Tests\Resources\AppShortcode;
 use Vedmant\LaravelShortcodes\Tests\Resources\BShortcode;
 use Vedmant\LaravelShortcodes\Tests\TestCase;
 
@@ -70,13 +70,5 @@ class OctaneTest extends TestCase
         (new PrepareShortcodesForNextOperation())->handle((object) ['sandbox' => $sandbox]);
 
         return $sandbox;
-    }
-}
-
-class AppShortcode extends Shortcode
-{
-    public function render($content)
-    {
-        return spl_object_hash($this->app);
     }
 }

@@ -8,18 +8,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.2', laravel: 10.*, testbench: 8.*, phpunit: 10.* }
-          - { php: '8.2', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
-          - { php: '8.2', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
-          - { php: '8.3', laravel: 10.*, testbench: 8.*, phpunit: 10.* }
-          - { php: '8.3', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
-          - { php: '8.3', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
-          - { php: '8.3', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
-          - { php: '8.4', laravel: 11.*, testbench: 9.*, phpunit: 11.* }
-          - { php: '8.4', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
-          - { php: '8.4', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
-          - { php: '8.5', laravel: 12.*, testbench: 10.*, phpunit: 11.*, octane: true }
-          - { php: '8.5', laravel: 13.*, testbench: 11.*, phpunit: 12.*, octane: true }
+          - { php: '8.2', laravel: '10.*', testbench: '8.*', phpunit: '10.*' }
+          - { php: '8.2', laravel: '11.*', testbench: '9.*', phpunit: '11.*' }
+          - { php: '8.2', laravel: '12.*', testbench: '10.*', phpunit: '11.*', octane: true }
+          - { php: '8.3', laravel: '10.*', testbench: '8.*', phpunit: '10.*' }
+          - { php: '8.3', laravel: '11.*', testbench: '9.*', phpunit: '11.*' }
+          - { php: '8.3', laravel: '12.*', testbench: '10.*', phpunit: '11.*', octane: true }
+          - { php: '8.3', laravel: '13.*', testbench: '11.*', phpunit: '12.*', octane: true }
+          - { php: '8.4', laravel: '11.*', testbench: '9.*', phpunit: '11.*' }
+          - { php: '8.4', laravel: '12.*', testbench: '10.*', phpunit: '11.*', octane: true }
+          - { php: '8.4', laravel: '13.*', testbench: '11.*', phpunit: '12.*', octane: true }
+          - { php: '8.5', laravel: '12.*', testbench: '10.*', phpunit: '11.*', octane: true }
+          - { php: '8.5', laravel: '13.*', testbench: '11.*', phpunit: '12.*', octane: true }
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
       - name: Install dependencies
         run: |
-          composer require "illuminate/support:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "phpunit/phpunit:${{ matrix.phpunit }}" --no-interaction --no-update
+          composer require "illuminate/support:${{ matrix.laravel }}" "illuminate/view:${{ matrix.laravel }}" "illuminate/contracts:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "phpunit/phpunit:${{ matrix.phpunit }}" --no-interaction --no-update
           composer update --prefer-stable --prefer-dist --no-interaction
       - name: Install Octane
         if: matrix.octane

@@ -73,11 +73,18 @@ class Manager
     {
         if ($this->bootShared === null) {
             $this->bootShared = $this->shared;
-        } else {
-            $this->shared = $this->bootShared;
         }
 
+        $this->shared = $this->bootShared;
         $this->renderer->rendered = [];
+
+        if ($this->app->bound('debugbar')) {
+            $debugbar = $this->app->make('debugbar');
+
+            if (method_exists($debugbar, 'hasCollector') && $debugbar->hasCollector('shortcodes')) {
+                $debugbar->getCollector('shortcodes')->reset();
+            }
+        }
 
         return $this;
     }
